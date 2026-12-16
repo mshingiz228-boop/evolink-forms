@@ -13,25 +13,22 @@
 <link rel="icon" href="icons/icon-192.png">
 <title>Сопроводы ВИЭВ · Эволинк</title>
 <style>
-:root{
-  --acc:#0E6A7E; --acc2:#21B9DA; --bg:#F2F6F7; --card:#fff; --line:#D5E0E4; --txt:#1B2629; --mut:#5A6A70;
-  --on:#0E6A7E; --onbg:#E3F3F7; --warn:#B4442D; --r:14px;
-}
+:root{--acc:#0E6A7E;--acc2:#21B9DA;--bg:#F2F6F7;--card:#fff;--line:#D5E0E4;--txt:#1B2629;--mut:#5A6A70;--on:#0E6A7E;--onbg:#E3F3F7;--warn:#B4442D;--r:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);
-  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
-header svg{width:30px;height:30px;flex:none}
-header .t{font-weight:700;color:var(--acc);letter-spacing:.06em}
-header .s{font-size:13px;color:var(--mut)}
-header .sp{flex:1}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px}
-.tab{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:14px}
-.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.tab[disabled]{opacity:.5}
-main{padding:8px 12px 130px;max-width:720px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 8px) 16px 0}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:6px}
+.top svg{width:30px;height:30px;flex:none}
+.top .t{font-weight:700;color:var(--acc);letter-spacing:.06em}
+.top .s{font-size:13px;color:var(--mut)}
+.top .sp{flex:1}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font:inherit;font-size:14px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+main{padding:4px 12px 130px;max-width:720px;margin:0 auto}
 .card{background:var(--card);border-radius:var(--r);padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.card h2{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.card h2{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
 .card h3{margin:0;font-size:15px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -42,23 +39,27 @@ input:focus{outline:2px solid var(--acc2);border-color:var(--acc2)}
 .chip{min-width:52px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--txt);text-align:center}
 .chip.on{background:var(--onbg);border-color:var(--on);color:var(--on);font-weight:600}
 .grp{font-size:12px;color:var(--mut);margin-top:10px;font-weight:600;letter-spacing:.05em}
-.korp{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
-.korp .hd{display:flex;align-items:center;gap:8px;margin-bottom:2px}
-.korp .hd .n{width:28px;height:28px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-.korp .hd .sp{flex:1}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.item.off{background:#FAFCFC}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.hd .n{min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.hd .sp{flex:1}
+.hd .tag{font-size:12px;color:var(--mut)}
 .ib{border:none;background:none;color:var(--mut);font:inherit;font-size:14px;padding:8px 6px}
 .ib.del{color:var(--warn)}
 .btn{display:block;width:100%;font:inherit;font-weight:600;padding:14px;border-radius:12px;border:1px dashed var(--acc);background:#fff;color:var(--acc);margin-top:10px}
+.btn.sm{padding:10px;font-size:14px}
 .total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;background:var(--onbg);border-radius:10px;font-weight:600;color:var(--acc)}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);
-  padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:10px}
+.circ{display:grid;grid-template-columns:auto 1fr 84px auto;gap:8px;align-items:end;margin-top:6px}
+.circ .cn{font-size:12px;color:var(--mut);padding-bottom:14px;min-width:58px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:10px}
 .bar button{flex:1;font:inherit;font-weight:700;padding:15px 10px;border-radius:12px;border:none;background:var(--acc);color:#fff}
 .bar button.sec{background:var(--onbg);color:var(--acc);flex:.55}
 .bar button[disabled]{opacity:.6}
 .sheet{position:fixed;inset:0;background:rgba(10,30,35,.45);z-index:9;display:none;align-items:flex-end}
 .sheet.on{display:flex}
-.sheet .box{background:#fff;width:100%;max-width:720px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.sheet .box{background:#fff;width:100%;max-width:720px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:85vh;overflow:auto}
 .sheet h3{margin:0 0 6px}
 .sheet .fn{font-size:13px;color:var(--mut);word-break:break-all;margin-bottom:12px}
 .sheet button,.sheet a{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:15px;border-radius:12px;border:none;margin-top:10px}
@@ -67,22 +68,20 @@ input:focus{outline:2px solid var(--acc2);border-color:var(--acc2)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 86px);background:#1B2629;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:10;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:.95}
 .help{font-size:14px;color:var(--mut)} .help b{color:var(--txt)}
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg .chip{flex:1}
 </style>
 </head>
 <body>
 <header>
-  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BDDEC"/><stop offset=".55" stop-color="#3EC2DD"/><stop offset="1" stop-color="#0C9FC4"/></linearGradient></defs><g fill="url(#g)"><polygon points="32.00,4.23 41.33,9.62 41.33,20.38 32.00,25.77 22.67,20.38 22.67,9.61"/><polygon points="51.63,4.23 60.96,9.62 60.96,20.38 51.63,25.77 42.30,20.38 42.30,9.61"/><polygon points="22.19,21.23 31.52,26.62 31.52,37.38 22.19,42.77 12.86,37.38 12.86,26.61"/><polygon points="41.81,21.23 51.14,26.62 51.14,37.38 41.81,42.77 32.48,37.38 32.48,26.61"/><polygon points="12.37,38.23 21.70,43.62 21.70,54.38 12.37,59.77 3.04,54.38 3.04,43.61"/><polygon points="32.00,38.23 41.33,43.62 41.33,54.38 32.00,59.77 22.67,54.38 22.67,43.61"/></g></svg>
-  <div><div class="t">EVOLINK</div><div class="s">Сопроводы в ВИЭВ</div></div>
-  <div class="sp"></div>
-  <button class="ib" id="btnHelp">Помощь</button>
+  <div class="top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BDDEC"/><stop offset=".55" stop-color="#3EC2DD"/><stop offset="1" stop-color="#0C9FC4"/></linearGradient></defs><g fill="url(#g)"><polygon points="32.00,4.23 41.33,9.62 41.33,20.38 32.00,25.77 22.67,20.38 22.67,9.61"/><polygon points="51.63,4.23 60.96,9.62 60.96,20.38 51.63,25.77 42.30,20.38 42.30,9.61"/><polygon points="22.19,21.23 31.52,26.62 31.52,37.38 22.19,42.77 12.86,37.38 12.86,26.61"/><polygon points="41.81,21.23 51.14,26.62 51.14,37.38 41.81,42.77 32.48,37.38 32.48,26.61"/><polygon points="12.37,38.23 21.70,43.62 21.70,54.38 12.37,59.77 3.04,54.38 3.04,43.61"/><polygon points="32.00,38.23 41.33,43.62 41.33,54.38 32.00,59.77 22.67,54.38 22.67,43.61"/></g></svg>
+    <div><div class="t">EVOLINK</div><div class="s">Заявка и сопроводы в ВИЭВ</div></div>
+    <div class="sp"></div>
+    <button class="ib" id="btnHelp">Помощь</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
 </header>
-
-<div class="tabs">
-  <button class="tab on">Серология</button>
-  <button class="tab" disabled>ПЦР · скоро</button>
-  <button class="tab" disabled>Бактериология · скоро</button>
-  <button class="tab" disabled>Заявка · скоро</button>
-</div>
 
 <main id="app"></main>
 
@@ -90,7 +89,6 @@ input:focus{outline:2px solid var(--acc2);border-color:var(--acc2)}
   <button class="sec" id="btnNew">Новый</button>
   <button id="btnMake">Сформировать PDF</button>
 </div>
-
 <div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -98,241 +96,365 @@ input:focus{outline:2px solid var(--acc2);border-color:var(--acc2)}
 <script src="lib/fontkit.umd.min.js"></script>
 <script>
 "use strict";
-// ---------- справочники ----------
+// ================= справочники =================
 const RTGA = [["h5","H5"],["h9","H9"],["g2","НБ G2"],["g7","НБ G7"],["eds","ССЯ"]];
-const IFA = [["ibv","IBV"],["ibd","IBD"],["nd","ND"],["reo","REO"],["cav","CAV"],["ae","AE"],
-             ["ampv","aMPV"],["ort","ORT"],["mg","MG"],["ms","MS"],["ilt","ILT"],["ai","AI"]];
+const IFA = [["ibv","IBV"],["ibd","IBD"],["nd","ND"],["reo","REO"],["cav","CAV"],["ae","AE"],["ampv","aMPV"],["ort","ORT"],["mg","MG"],["ms","MS"],["ilt","ILT"],["ai","AI"]];
+const PCR = [["ai","AI"],["ndv","NDV"],["ibv","IBV"],["ilt","ILT"],["ampv","aMPV"],["mg","MG"],["ms","MS"],["ort","ORT"],["fadv","FAdV"],["ibd","IBD"],["cav","CAV"],["reo","REO"],["mdv","MDV"],["avp","Гемоф."]];
 const KITS = [["idvet","ID vet"],["biochek","BioChek"],["idexx","IDEXX"],["any","на выбор лаб."]];
 const BIRDS = ["бройлер","несушка","род. стадо мясное","род. стадо яичное","ремонтный молодняк","индейка","утка","гусь","перепел"];
+const ORGANS = ["трахея","лёгкие","селезёнка","почки","печень","цекальные миндалины","бурса","тимус","сердце","суставы","кишечник","яичник / яйцевод","головной мозг","инфраорб. синусы","костный мозг"];
+const BAKMAT = ["сердце","лёгкие","печень","селезёнка","суставы","желточный мешок","яичник / яйцевод","головной мозг","кишечник","костный мозг","тушка целиком","вода","помёт","корпусная пыль","подстилка","корм","смыв с оборудования","яйцо / эмбрион"];
+const ABX = ["амоксициллин","ампициллин","амоксициллин + клавуланат","цефтиофур","гентамицин","неомицин","стрептомицин","спектиномицин","апрамицин","доксициклин","окситетрациклин","флорфеникол","левомицетин","тилозин","тилмикозин","спирамицин","эритромицин","линкомицин","линкомицин + спектиномицин","тиамулин","валнемулин","энрофлоксацин","ципрофлоксацин","колистин","триметоприм + сульфаниламид","фосфомицин"];
 const METHODS = [["sprey","спрей"],["voda","вода"],["inek","инъекция"],["glaz","глаз/нос"]];
-const MAX_K = 20, MAX_V = 5;
-const KEY = "evl_sero_draft_v1", KEY_ME = "evl_me_v1", KEY_HOZ = "evl_hoz_v1";
+const TABS = [["zay","Заявка"],["sero","Серология"],["pcr","ПЦР"],["bak","Бактериология"]];
+const LIM = { sero:20, vak:5, krug:24, bak:16 };
+const KEY = "evl_forms_v2", KEY_HOZ = "evl_hoz_v1";
 
-// ---------- хранение ----------
+// ================= хранение =================
 const store = {
-  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 const today = () => new Date().toISOString().slice(0,10);
-function blank(){
-  const me = store.get(KEY_ME, {});
-  return { nomer:"", data:today(), hoz:"", shifr:"", kits:[],
-           korp:[{korp:"", vid:"", voz:"", dat:today(), prob:"", dis:[]}],
-           vakPril:false, vakNet:false, vak:[],
-           kontakt: me.kontakt || "", primech:"", fio: me.fio || "" };
+const blanks = {
+  zay: () => ({ dat:"", sero:{on:false,qty:"",sch:""}, pcr:{on:false,qty:"",sch:""}, bak:{on:false,qty:"",sch:"",abch:false,fag:false},
+                vak:{on:false,sch:"",steril:false,aktiv:false,kontam:false}, rtga:[], ifa:[], pcrd:[], cel:[], komment:"" }),
+  sero: () => ({ nomer:"", data:today(), kits:[], korp:[{korp:"",vid:"",voz:"",dat:today(),prob:"",dis:[]}], vakPril:false, vakNet:false, vak:[], primech:"" }),
+  pcr: () => ({ nomer:"", data:today(), otbor:today(), birds:[], items:[{type:"p",korp:"",voz:"",dis:[],seq:false,circ:[{organ:"",ptits:""}]}], vakPril:false, vakNet:false, vak:[], primech:"" }),
+  bak: () => ({ nomer:"", data:today(), otbor:today(), cel:[], pt:[], mat:[], bact:[], prob:[{mat:"",korp:"",voz:"",kol:"",prim:""}], abxPanel:false, abx:[], abxOther:"", primech:"" })
+};
+function init(){
+  let s = store.get(KEY, null);
+  if (!s){
+    s = { tab:"zay", common:{hoz:"",shifr:"",fio:"",kontakt:""}, zay:blanks.zay(), sero:blanks.sero(), pcr:blanks.pcr(), bak:blanks.bak() };
+    const old = store.get("evl_sero_draft_v1", null);       // перенос черновика из v1
+    if (old){ s.common = {hoz:old.hoz||"",shifr:old.shifr||"",fio:old.fio||"",kontakt:old.kontakt||""};
+      Object.assign(s.sero, {nomer:old.nomer||"",data:old.data||today(),kits:old.kits||[],korp:old.korp||s.sero.korp,vakPril:!!old.vakPril,vakNet:!!old.vakNet,vak:old.vak||[],primech:old.primech||""}); }
+  }
+  for (const k of ["zay","sero","pcr","bak"]) if (!s[k]) s[k] = blanks[k]();
+  return s;
 }
-let S = store.get(KEY, null) || blank();
-let lastPdf = null;
-const save = () => { store.set(KEY, S); store.set(KEY_ME, {fio:S.fio, kontakt:S.kontakt}); };
+let S = init();
+const save = () => store.set(KEY, S);
 
-// ---------- утилиты ----------
-const $ = (s, r=document) => r.querySelector(s);
+// ================= утилиты =================
+const $ = (s,r=document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ruDate = iso => { if(!iso) return ""; const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; };
-function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),1800); }
-const total = () => S.korp.reduce((a,k)=>a+(parseInt(k.prob,10)||0),0);
-function chip(on, label, act){ return `<button type="button" class="chip${on?" on":""}" data-act="${act}">${esc(label)}</button>`; }
+const ruDate = iso => { if(!iso) return ""; const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m?`${m[3]}.${m[2]}.${m[1]}`:iso; };
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),2000); }
+const get = path => path.split(".").reduce((o,k)=>o==null?o:o[k], S);
+function set(path, v){ const ks=path.split("."); const last=ks.pop(); const o=ks.reduce((o,k)=>o[k], S); o[last]=v; }
+const inp = (label, path, attrs="") => `<div><label>${label}</label><input data-p="${path}" value="${esc(get(path))}" ${attrs}></div>`;
+const chip = (on,label,attr) => `<button type="button" class="chip${on?" on":""}" ${attr}>${esc(label)}</button>`;
+const tchips = (path, list, pre="") => `<div class="chips">${list.map(([k,l])=>chip((get(path)||[]).includes(pre+k), l, `data-t="${path}|${pre+k}"`)).join("")}</div>`;
+const bchip = (path, label) => chip(!!get(path), label, `data-b="${path}"`);
+const segSch = path => `<div class="seg">${chip(get(path)==="klient","Счёт клиенту",`data-r="${path}|klient"`)}${chip(get(path)==="evolink","Счёт Эволинк",`data-r="${path}|evolink"`)}</div>`;
 
-// ---------- отрисовка ----------
-function render(){
-  const hozList = store.get(KEY_HOZ, {});
-  const birdOpts = BIRDS.map(b=>`<option value="${esc(b)}">`).join("");
-  const hozOpts = Object.keys(hozList).map(h=>`<option value="${esc(h)}">`).join("");
-  let h = `
-  <section class="card">
-    <h2>Сопровод · серология (РТГА / ИФА)</h2>
-    <div class="row">
-      <div><label>№ сопровода</label><input data-f="nomer" inputmode="decimal" placeholder="напр. 378.1" value="${esc(S.nomer)}"></div>
-      <div><label>Дата</label><input type="date" data-f="data" value="${esc(S.data)}"></div>
-    </div>
-    <label>Хозяйство</label><input data-f="hoz" list="hozl" autocomplete="off" value="${esc(S.hoz)}">
-    <datalist id="hozl">${hozOpts}</datalist>
-    <label>Шифр (как в протоколах ВИЭВ)</label><input data-f="shifr" value="${esc(S.shifr)}">
-    <label>Набор ИФА</label>
-    <div class="chips">${KITS.map(([k,l])=>chip(S.kits.includes(k), l, "kit:"+k)).join("")}</div>
-  </section>
-  <section class="card">
-    <h2>Корпуса и заболевания</h2>
-    <datalist id="birdl">${birdOpts}</datalist>`;
-  S.korp.forEach((k,i)=>{
-    h += `<div class="korp">
-      <div class="hd"><div class="n">${i+1}</div><h3>${k.korp?("Корпус "+esc(k.korp)):"Корпус"}</h3><div class="sp"></div>
-        ${S.korp.length>1?`<button class="ib del" data-act="kdel:${i}">Удалить</button>`:""}</div>
-      <div class="row">
-        <div><label>Корпус</label><input data-k="${i}:korp" value="${esc(k.korp)}"></div>
-        <div><label>Вид птицы</label><input data-k="${i}:vid" list="birdl" autocomplete="off" value="${esc(k.vid)}"></div>
-      </div>
-      <div class="row3">
-        <div><label>Возраст, дн</label><input data-k="${i}:voz" inputmode="numeric" value="${esc(k.voz)}"></div>
-        <div><label>Дата отбора</label><input type="date" data-k="${i}:dat" value="${esc(k.dat)}"></div>
-        <div><label>Проб, шт</label><input data-k="${i}:prob" inputmode="numeric" value="${esc(k.prob)}"></div>
-      </div>
-      <div class="grp">РТГА</div><div class="chips">${RTGA.map(([d,l])=>chip(k.dis.includes(d), l, `dis:${i}:${d}`)).join("")}</div>
-      <div class="grp">ИФА</div><div class="chips">${IFA.map(([d,l])=>chip(k.dis.includes("ifa_"+d), l, `dis:${i}:ifa_${d}`)).join("")}</div>
-    </div>`;
-  });
-  h += S.korp.length < MAX_K ? `<button class="btn" data-act="kadd">+ Добавить корпус</button>
-       <p class="hint">Новый корпус копирует вид птицы, дату и отмеченные заболевания предыдущего.</p>` : `<p class="hint">Максимум ${MAX_K} корпусов на бланке.</p>`;
-  h += `<div class="total"><span>Итого проб</span><span id="tot">${total()}</span></div></section>
-  <section class="card">
-    <h2>Схема вакцинации</h2>
-    <div class="chips">${chip(S.vakPril,"схема приложена отдельно","vpril")}${chip(S.vakNet,"нет данных","vnet")}</div>`;
-  S.vak.forEach((v,i)=>{
-    h += `<div class="korp">
-      <div class="hd"><div class="n">${i+1}</div><h3>Вакцинация</h3><div class="sp"></div><button class="ib del" data-act="vdel:${i}">Удалить</button></div>
-      <label>Вакцина</label><input data-v="${i}:vak" value="${esc(v.vak)}">
-      <label>Производитель</label><input data-v="${i}:proizv" value="${esc(v.proizv)}">
-      <div class="row">
-        <div><label>Возраст, дн</label><input data-v="${i}:vozr" inputmode="numeric" value="${esc(v.vozr)}"></div>
-        <div><label>Дата вакцинации</label><input type="date" data-v="${i}:data" value="${esc(v.data)}"></div>
-      </div>
-      <div class="chips">${METHODS.map(([m,l])=>chip(v.met.includes(m), l, `vm:${i}:${m}`)).join("")}</div>
-    </div>`;
-  });
-  h += S.vak.length < MAX_V ? `<button class="btn" data-act="vadd">+ Добавить вакцинацию</button>` : "";
-  h += `</section>
-  <section class="card">
-    <h2>Контакты и подпись</h2>
-    <label>Контактное лицо, телефон</label><input data-f="kontakt" value="${esc(S.kontakt)}">
-    <label>Примечания</label><input data-f="primech" value="${esc(S.primech)}">
-    <label>ФИО ветврача «Эволинк»</label><input data-f="fio" value="${esc(S.fio)}">
-    <p class="hint">ФИО и контакт запоминаются для следующих бланков. Всё хранится только в этом телефоне.</p>
+// ================= общие блоки =================
+function commonCard(title, extra){
+  return `<section class="card"><h2>${title}</h2>${extra||""}
+    <label>Хозяйство</label><input data-p="common.hoz" list="hozl" autocomplete="off" value="${esc(S.common.hoz)}">
+    <datalist id="hozl">${Object.keys(store.get(KEY_HOZ,{})).map(h=>`<option value="${esc(h)}">`).join("")}</datalist>
+    <label>Шифр (как в протоколах ВИЭВ)</label><input data-p="common.shifr" value="${esc(S.common.shifr)}">
   </section>`;
-  $("#app").innerHTML = h;
+}
+function soprHead(t, withOtbor){
+  return `<div class="row">${inp("№ сопровода", t+".nomer", 'inputmode="decimal" placeholder="напр. 378.1"')}${inp("Дата сопровода", t+".data", 'type="date"')}</div>
+    ${withOtbor ? `<div class="row">${inp("Дата отбора", t+".otbor", 'type="date"')}<div></div></div>` : ""}`;
+}
+function vakCard(t){
+  const F = S[t];
+  let h = `<section class="card"><h2>Схема вакцинации</h2><div class="chips">${bchip(t+".vakPril","схема приложена отдельно")}${bchip(t+".vakNet","нет данных")}</div>`;
+  F.vak.forEach((v,i)=>{ const p=`${t}.vak.${i}`;
+    h += `<div class="item"><div class="hd"><div class="n">${i+1}</div><h3>Вакцинация</h3><div class="sp"></div><button class="ib del" data-act="del|${t}.vak|${i}">Удалить</button></div>
+      ${inp("Вакцина", p+".vak")}${inp("Производитель", p+".proizv")}
+      <div class="row">${inp("Возраст, дн", p+".vozr", 'inputmode="numeric"')}${inp("Дата вакцинации", p+".data", 'type="date"')}</div>
+      ${tchips(p+".met", METHODS)}</div>`; });
+  if (F.vak.length < LIM.vak) h += `<button class="btn" data-act="addvak|${t}">+ Добавить вакцинацию</button>`;
+  return h + `</section>`;
+}
+function contactCard(t){
+  return `<section class="card"><h2>Контакты и подпись</h2>
+    <label>Контактное лицо, телефон</label><input data-p="common.kontakt" value="${esc(S.common.kontakt)}">
+    ${inp("Примечания", t+".primech")}
+    <label>ФИО ветврача «Эволинк»</label><input data-p="common.fio" value="${esc(S.common.fio)}">
+    <p class="hint">Хозяйство, шифр, ФИО и контакт общие для всех вкладок. Всё хранится только в этом телефоне.</p></section>`;
 }
 
-// ---------- ввод ----------
+// ================= ЗАЯВКА =================
+function rZay(){
+  const Z = S.zay;
+  const blk = (k, title, body) => `<div class="item${Z[k].on?"":" off"}"><div class="hd">${chip(Z[k].on, (Z[k].on?"✓ ":"")+title, `data-b="zay.${k}.on" style="flex:1;text-align:left;font-weight:600"`)}</div>
+      ${Z[k].on ? body + segSch(`zay.${k}.sch`) : ""}</div>`;
+  return `<section class="card"><h2>Заявка на исследования</h2>
+      <p class="hint">Предварительная, до визита. Точный перечень — в сопроводах вместе с пробами.</p>
+      ${inp("Планируемая дата поступления материала", "zay.dat", 'type="date"')}
+      <label>Врач</label><input data-p="common.fio" value="${esc(S.common.fio)}">
+    </section>
+    ${commonCard("Хозяйство")}
+    <section class="card"><h2>Что везём (примерно)</h2>
+      ${blk("sero","Серология (ИФА / РТГА)", `<div class="row">${inp("Сывороток, шт","zay.sero.qty",'inputmode="numeric"')}<div></div></div>`)}
+      ${blk("pcr","ПЦР", `<div class="row">${inp("FTA-карт, шт","zay.pcr.qty",'inputmode="numeric"')}<div></div></div>`)}
+      ${blk("bak","Бактериология", `<div class="row">${inp("Проб, шт","zay.bak.qty",'inputmode="numeric"')}<div></div></div>
+          <div class="chips">${bchip("zay.bak.abch","+ антибиотикограмма")}${bchip("zay.bak.fag","+ подбор фага")}</div>`)}
+      ${blk("vak","Вакцины", `<div class="chips">${bchip("zay.vak.steril","стерильность")}${bchip("zay.vak.aktiv","активность")}${bchip("zay.vak.kontam","контаминация")}</div>`)}
+    </section>
+    <section class="card"><h2>На что (если уже известно)</h2>
+      <div class="grp">РТГА</div>${tchips("zay.rtga", RTGA)}
+      <div class="grp">ИФА</div>${tchips("zay.ifa", IFA)}
+      <div class="grp">ПЦР</div>${tchips("zay.pcrd", PCR)}
+    </section>
+    <section class="card"><h2>Условия</h2>
+      <div class="grp">ЦЕЛЬ</div>${tchips("zay.cel", [["mon","мониторинг"],["rnd","R&D"]])}
+      ${inp("Комментарий","zay.komment")}
+    </section>`;
+}
+
+// ================= СЕРОЛОГИЯ =================
+const seroTotal = () => S.sero.korp.reduce((a,k)=>a+(parseInt(k.prob,10)||0),0);
+function rSero(){
+  const F = S.sero;
+  let h = commonCard("Сопровод · серология (РТГА / ИФА)", soprHead("sero", false) + `<label>Набор ИФА</label>${tchips("sero.kits", KITS)}`);
+  h += `<section class="card"><h2>Корпуса и заболевания</h2><datalist id="birdl">${BIRDS.map(b=>`<option value="${esc(b)}">`).join("")}</datalist>`;
+  F.korp.forEach((k,i)=>{ const p=`sero.korp.${i}`;
+    h += `<div class="item"><div class="hd"><div class="n">${i+1}</div><h3>${k.korp?("Корпус "+esc(k.korp)):"Корпус"}</h3><div class="sp"></div>
+        ${F.korp.length>1?`<button class="ib del" data-act="del|sero.korp|${i}">Удалить</button>`:""}</div>
+      <div class="row">${inp("Корпус", p+".korp")}${inp("Вид птицы", p+".vid", 'list="birdl" autocomplete="off"')}</div>
+      <div class="row3">${inp("Возраст, дн", p+".voz", 'inputmode="numeric"')}${inp("Дата отбора", p+".dat", 'type="date"')}${inp("Проб, шт", p+".prob", 'inputmode="numeric" data-sum="sero"')}</div>
+      <div class="grp">РТГА</div>${tchips(p+".dis", RTGA)}
+      <div class="grp">ИФА</div>${tchips(p+".dis", IFA, "ifa_")}</div>`; });
+  h += F.korp.length < LIM.sero ? `<button class="btn" data-act="addkorp">+ Добавить корпус</button><p class="hint">Новый корпус копирует вид птицы, дату и отметки предыдущего.</p>` : `<p class="hint">Максимум ${LIM.sero} корпусов.</p>`;
+  h += `<div class="total"><span>Итого проб</span><span id="tot">${seroTotal()}</span></div></section>`;
+  return h + vakCard("sero") + contactCard("sero");
+}
+
+// ================= ПЦР =================
+function pcrLayout(){      // сквозная нумерация кругов
+  let n = 0; const out = [];
+  S.pcr.items.forEach((it,i)=>{
+    if (it.type==="empty"){ n++; out.push({i, n}); }
+    else it.circ.forEach((c,j)=>{ n++; out.push({i, j, n}); });
+  });
+  return { rows: out, N: n };
+}
+function rPcr(){
+  const F = S.pcr; const L = pcrLayout(); let num = 0;
+  const circNo = (i,j) => { const r = L.rows.find(x=>x.i===i && (j===undefined ? x.j===undefined : x.j===j)); return r ? r.n : 0; };
+  let h = commonCard("Сопровод · ПЦР (FTA-карты)", soprHead("pcr", true) + `<label>Птица</label>${tchips("pcr.birds", [["br","бройлеры"],["nes","несушки"],["rs","РС"]])}`);
+  h += `<section class="card"><h2>Пробы и круги FTA</h2>
+    <p class="hint">Одна проба = 1–3 круга из одного корпуса, не больше 5 птиц. Круги нумеруются сквозь все карты: карта 1 — круги 1–4, карта 2 — 5–8 и т. д.</p>
+    <datalist id="orgl">${ORGANS.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`;
+  F.items.forEach((it,i)=>{ const p=`pcr.items.${i}`;
+    if (it.type==="empty"){ const n=circNo(i);
+      h += `<div class="item off"><div class="hd"><div class="n">—</div><h3>Пустой круг</h3><span class="tag">круг ${n}, карта ${Math.ceil(n/4)}</span><div class="sp"></div><button class="ib del" data-act="del|pcr.items|${i}">Удалить</button></div></div>`;
+      return; }
+    num++; const birds = it.circ.reduce((a,c)=>a+(parseInt(c.ptits,10)||0),0);
+    h += `<div class="item"><div class="hd"><div class="n">${num}</div><h3>Проба ${num}</h3><div class="sp"></div>
+        ${F.items.filter(x=>x.type==="p").length>1?`<button class="ib del" data-act="del|pcr.items|${i}">Удалить</button>`:""}</div>
+      <div class="row">${inp("Корпус", p+".korp")}${inp("Возраст, дн", p+".voz", 'inputmode="numeric"')}</div>`;
+    it.circ.forEach((c,j)=>{ const n=circNo(i,j);
+      h += `<div class="circ"><div class="cn">круг ${n}<br>карта ${Math.ceil(n/4)}</div>${inp("Орган", `${p}.circ.${j}.organ`, 'list="orgl" autocomplete="off"')}${inp("Птиц", `${p}.circ.${j}.ptits`, 'inputmode="numeric"')}
+        ${it.circ.length>1?`<button class="ib del" data-act="delc|${i}|${j}" style="padding-bottom:14px">✕</button>`:"<span></span>"}</div>`; });
+    if (it.circ.length < 3) h += `<button class="btn sm" data-act="addc|${i}">+ Круг в эту пробу</button>`;
+    h += `<div class="warn" id="bw-${i}">${birds > 5 ? `В пробе ${birds} птиц — больше 5.` : ""}</div>`;
+    h += `<div class="grp">ВОЗБУДИТЕЛИ</div>${tchips(p+".dis", PCR)}
+      <div class="chips">${bchip(p+".seq","Сиквенс")}</div></div>`;
+  });
+  if (L.N < LIM.krug){
+    h += `<button class="btn" data-act="addp">+ Добавить пробу</button>
+      <button class="btn sm" data-act="adde">+ Пустой круг (прочерк)</button>
+      <p class="hint">Новая проба копирует корпус, возраст и возбудителей предыдущей.</p>`;
+  } else h += `<p class="hint">Занято ${LIM.krug} кругов — это максимум бланка (6 карт).</p>`;
+  h += `<div class="total"><span>Кругов / карт</span><span>${L.N} / ${Math.ceil(L.N/4)}</span></div></section>`;
+  return h + vakCard("pcr") + contactCard("pcr");
+}
+
+// ================= БАКТЕРИОЛОГИЯ =================
+function rBak(){
+  const F = S.bak;
+  let h = commonCard("Сопровод · бактериология", soprHead("bak", true));
+  h += `<section class="card"><h2>Цель и материал</h2>
+    <div class="grp">ЦЕЛЬ</div>${tchips("bak.cel", [["vydel","выделение и идентификация"],["abch","чувствительность к антибиотикам"],["fag","подбор / актуализация фага"]])}
+    <div class="grp">ПТИЦА</div>${tchips("bak.pt", [["broiler","бройлер"],["nesushka","несушка"],["rs","род. стадо"],["remont","ремонтный молодняк"],["indeyka","индейка"],["drugoe","другое"]])}
+    <div class="grp">МАТЕРИАЛ</div>${tchips("bak.mat", [["smyvy","смывы с органов"],["organy","органы / тушки"],["sbor","сборные пробы"]])}
+    <div class="grp">ИЩЕМ</div>${tchips("bak.bact", [["ecoli","E. coli"],["salm","Salmonella"],["ort","ORT"],["past","P. multocida"],["avp","Av. paragallinarum"],["staph","Staphylococcus"],["entero","Enterococcus"],["clostr","C. perfringens"],["lab","на усмотрение лаб."]])}
+  </section>
+  <section class="card"><h2>Пробы</h2><datalist id="bmatl">${BAKMAT.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`;
+  F.prob.forEach((r,i)=>{ const p=`bak.prob.${i}`;
+    h += `<div class="item"><div class="hd"><div class="n">${i+1}</div><h3>Проба ${i+1}</h3><div class="sp"></div>
+        ${F.prob.length>1?`<button class="ib del" data-act="del|bak.prob|${i}">Удалить</button>`:""}</div>
+      ${inp("Материал", p+".mat", 'list="bmatl" autocomplete="off"')}
+      <div class="row3">${inp("Корпус(а)", p+".korp")}${inp("Возраст, дн", p+".voz", 'inputmode="numeric"')}${inp("Кол-во", p+".kol", 'inputmode="numeric"')}</div>
+      ${inp("Примечание", p+".prim")}</div>`; });
+  h += F.prob.length < LIM.bak ? `<button class="btn" data-act="addbak">+ Добавить пробу</button><p class="hint">Новая проба копирует корпус и возраст предыдущей.</p>` : `<p class="hint">Максимум ${LIM.bak} проб.</p>`;
+  h += `</section><section class="card"><h2>Антибиотики</h2>
+    <div class="chips">${bchip("bak.abxPanel","стандартная панель лаборатории")}</div>
+    <div class="grp">ИЛИ ВЫБРАТЬ</div>${tchips("bak.abx", ABX.map((a,i)=>[String(i+1).padStart(2,"0"), a]))}
+    ${inp("Другие антибиотики","bak.abxOther")}</section>`;
+  return h + contactCard("bak");
+}
+
+const RENDER = { zay:rZay, sero:rSero, pcr:rPcr, bak:rBak };
+function renderTabs(){ $("#tabs").innerHTML = TABS.map(([k,l])=>`<button class="tab${S.tab===k?" on":""}" data-tab="${k}">${l}</button>`).join(""); }
+function render(){ renderTabs(); $("#app").innerHTML = RENDER[S.tab](); }
+function rerender(){ const y=scrollY; render(); scrollTo(0,y); }
+
+// ================= события =================
 document.addEventListener("input", e=>{
-  const t = e.target; lastPdf = null;
-  if (t.dataset.f){ S[t.dataset.f] = t.value;
-    if (t.dataset.f==="hoz"){ const m = store.get(KEY_HOZ,{}); if (m[t.value] && !S.shifr){ S.shifr = m[t.value]; const s=$('[data-f="shifr"]'); if(s) s.value=S.shifr; } } }
-  else if (t.dataset.k){ const [i,f] = t.dataset.k.split(":"); S.korp[i][f] = t.value;
-    if (f==="prob") $("#tot").textContent = total(); }
-  else if (t.dataset.v){ const [i,f] = t.dataset.v.split(":"); S.vak[i][f] = t.value; }
+  const t=e.target; if(!t.dataset.p) return;
+  set(t.dataset.p, t.value);
+  if (t.dataset.p==="common.hoz"){ const m=store.get(KEY_HOZ,{}); if(m[t.value] && !S.common.shifr){ S.common.shifr=m[t.value]; const s=$('[data-p="common.shifr"]'); if(s) s.value=S.common.shifr; } }
+  if (t.dataset.sum==="sero"){ const el=$("#tot"); if(el) el.textContent=seroTotal(); }
+  const m = /^pcr\.items\.(\d+)\.circ\.\d+\.ptits$/.exec(t.dataset.p);
+  if (m){ const it=S.pcr.items[+m[1]], b=it.circ.reduce((a,c)=>a+(parseInt(c.ptits,10)||0),0), el=$("#bw-"+m[1]); if(el) el.textContent = b>5 ? `В пробе ${b} птиц — больше 5.` : ""; }
   save();
-});
-document.addEventListener("click", e=>{
-  const b = e.target.closest("[data-act]"); if(!b) return;
-  const [a, x, y] = b.dataset.act.split(":"); lastPdf = null;
-  const tog = (arr, v) => { const j = arr.indexOf(v); j<0 ? arr.push(v) : arr.splice(j,1); };
-  if (a==="kit") tog(S.kits, x);
-  else if (a==="dis") tog(S.korp[x].dis, y);
-  else if (a==="kadd"){ const p = S.korp[S.korp.length-1] || {}; S.korp.push({korp:"", vid:p.vid||"", voz:"", dat:p.dat||today(), prob:"", dis:[...(p.dis||[])]}); }
-  else if (a==="kdel"){ S.korp.splice(+x,1); }
-  else if (a==="vadd"){ S.vak.push({vozr:"", vak:"", proizv:"", data:"", met:[]}); S.vakNet=false; }
-  else if (a==="vdel"){ S.vak.splice(+x,1); }
-  else if (a==="vm") tog(S.vak[x].met, y);
-  else if (a==="vpril") S.vakPril = !S.vakPril;
-  else if (a==="vnet"){ S.vakNet = !S.vakNet; }
-  save();
-  if (b.classList.contains("chip")) b.classList.toggle("on"); else { const sy = scrollY; render(); scrollTo(0, sy); if(a==="kadd"||a==="vadd") setTimeout(()=>{ const l=[...document.querySelectorAll(a==="kadd"?"[data-k$=':korp']":"[data-v$=':vak']")].pop(); l&&l.focus(); }, 50); }
 });
 
-// ---------- PDF ----------
-let TPL = null, FONT = null;
-async function loadAssets(){
-  if (!TPL) TPL = await (await fetch("assets/tpl_sero.pdf")).arrayBuffer();
-  if (!FONT) FONT = await (await fetch("assets/carlito.ttf")).arrayBuffer();
-}
-function problems(){
-  const p = [];
-  if (!S.hoz.trim()) p.push("не указано хозяйство");
-  const used = S.korp.filter(k => k.korp || k.prob || k.dis.length);
-  if (!used.length) p.push("нет ни одного корпуса");
-  used.forEach((k,i)=>{ if(!k.dis.length) p.push(`корпус ${k.korp||i+1}: не отмечены заболевания`);
-                        if(!k.prob) p.push(`корпус ${k.korp||i+1}: не указано число проб`); });
-  return p;
-}
-async function buildPdf(){
-  await loadAssets();
+document.addEventListener("click", e=>{
+  const tb = e.target.closest("[data-tab]");
+  if (tb){ S.tab = tb.dataset.tab; save(); render(); scrollTo(0,0); return; }
+  const c = e.target.closest("[data-t],[data-b],[data-r],[data-act]"); if(!c) return;
+  if (c.dataset.t){ const [p,v]=c.dataset.t.split("|"); const a=get(p); const j=a.indexOf(v); j<0?a.push(v):a.splice(j,1); c.classList.toggle("on"); save(); return; }
+  if (c.dataset.b){ const p=c.dataset.b; set(p, !get(p)); save();
+    if (/\.on$/.test(p)) rerender(); else c.classList.toggle("on"); return; }
+  if (c.dataset.r){ const [p,v]=c.dataset.r.split("|"); set(p, get(p)===v ? "" : v); save(); rerender(); return; }
+  const [a,x,y] = c.dataset.act.split("|"); let focus=null;
+  if (a==="del"){ get(x).splice(+y,1); }
+  else if (a==="addvak"){ S[x].vak.push({vozr:"",vak:"",proizv:"",data:"",met:[]}); S[x].vakNet=false; focus=`[data-p="${x}.vak.${S[x].vak.length-1}.vak"]`; }
+  else if (a==="addkorp"){ const k=S.sero.korp, p=k[k.length-1]||{}; k.push({korp:"",vid:p.vid||"",voz:"",dat:p.dat||today(),prob:"",dis:[...(p.dis||[])]}); focus=`[data-p="sero.korp.${k.length-1}.korp"]`; }
+  else if (a==="addp"){ const it=S.pcr.items; const p=[...it].reverse().find(q=>q.type==="p")||{}; it.push({type:"p",korp:p.korp||"",voz:p.voz||"",dis:[...(p.dis||[])],seq:!!p.seq,circ:[{organ:"",ptits:""}]}); focus=`[data-p="pcr.items.${it.length-1}.circ.0.organ"]`; }
+  else if (a==="adde"){ S.pcr.items.push({type:"empty"}); }
+  else if (a==="addc"){ const it=S.pcr.items[+x]; if (pcrLayout().N < LIM.krug){ it.circ.push({organ:"",ptits:""}); focus=`[data-p="pcr.items.${x}.circ.${it.circ.length-1}.organ"]`; } else toast("Занято 24 круга — больше на бланке нет места"); }
+  else if (a==="delc"){ S.pcr.items[+x].circ.splice(+y,1); }
+  else if (a==="addbak"){ const pr=S.bak.prob, p=pr[pr.length-1]||{}; pr.push({mat:"",korp:p.korp||"",voz:p.voz||"",kol:"",prim:""}); focus=`[data-p="bak.prob.${pr.length-1}.mat"]`; }
+  save(); rerender(); if (focus) setTimeout(()=>{ const el=$(focus); el&&el.focus(); },50);
+});
+
+// ================= PDF =================
+const CACHE = {};
+async function asset(n){ if(!CACHE[n]) CACHE[n] = await (await fetch("assets/"+n)).arrayBuffer(); return CACHE[n]; }
+async function openTpl(name){
   const { PDFDocument } = PDFLib;
-  const pdf = await PDFDocument.load(TPL);
+  const pdf = await PDFDocument.load(await asset(name));
   pdf.registerFontkit(fontkit);
-  const font = await pdf.embedFont(FONT, { subset:false });
+  const font = await pdf.embedFont(await asset("carlito.ttf"), { subset:false });
   const form = pdf.getForm();
-  const T = (n,v) => { try{ form.getTextField(n).setText(String(v ?? "")); }catch(e){ console.warn(n,e); } };
-  const C = n => { try{ form.getCheckBox(n).check(); }catch(e){ console.warn(n,e); } };
-  T("nomer", S.nomer); T("data_sopr", ruDate(S.data)); T("hozyaystvo", S.hoz); T("shifr", S.shifr);
-  S.kits.forEach(k => C("kit_"+k));
-  const used = S.korp.filter(k => k.korp || k.prob || k.dis.length || k.voz);
-  used.slice(0, MAX_K).forEach((k,i)=>{
-    const r = i+1;
-    T(`r${r}_korp`, k.korp); T(`r${r}_voz`, k.voz); T(`r${r}_dat`, ruDate(k.dat)); T(`r${r}_prob`, k.prob);
-    if (k.vid){ try{ form.getDropdown(`r${r}_vid`).select(k.vid, false); }catch(e){ console.warn(e); } }
-    k.dis.forEach(d => C(`r${r}_${d}`));
-  });
-  T("itogo_prob", total() || "");
-  if (S.vakPril) C("vak_prilozh");
-  if (S.vakNet) C("vak_net");
-  S.vak.slice(0, MAX_V).forEach((v,i)=>{
-    const r = i+1;
-    T(`v${r}_vozr`, v.vozr); T(`v${r}_vak`, v.vak); T(`v${r}_proizv`, v.proizv); T(`v${r}_data`, ruDate(v.data));
-    v.met.forEach(m => C(`v${r}_${m}`));
-  });
-  T("kontakt", S.kontakt); T("primech", S.primech); T("fio", S.fio);
-  form.updateFieldAppearances(font);
-  form.flatten();
-  return await pdf.save();
+  const T = (n,v,fs) => { try{ const f=form.getTextField(n); if(fs){ f.acroField.setDefaultAppearance(`0 g /Helv ${fs} Tf`); } f.setText(String(v ?? "")); }catch(e){ console.warn(n,e.message); } };
+  const C = n => { try{ form.getCheckBox(n).check(); }catch(e){ console.warn(n,e.message); } };
+  const D = (n,v,fs) => { if(!v) return; try{ const d=form.getDropdown(n); if(fs) d.acroField.setDefaultAppearance(`0 g /Helv ${fs} Tf`); d.select(v,false); }catch(e){ console.warn(n,e.message); } };
+  const done = async () => { form.updateFieldAppearances(font); form.flatten(); return pdf.save(); };
+  return { T, C, D, done };
+}
+function fillVak(f, F){
+  if (F.vakPril) f.C("vak_prilozh"); if (F.vakNet) f.C("vak_net");
+  F.vak.slice(0,LIM.vak).forEach((v,i)=>{ const r=i+1; f.T(`v${r}_vozr`,v.vozr); f.T(`v${r}_vak`,v.vak); f.T(`v${r}_proizv`,v.proizv); f.T(`v${r}_data`,ruDate(v.data)); v.met.forEach(m=>f.C(`v${r}_${m}`)); });
+}
+const BUILD = {
+  async zay(){ const Z=S.zay, f=await openTpl("tpl_zay.pdf");
+    f.T("data_postupl", ruDate(Z.dat)); f.T("hozyaystvo", S.common.hoz); f.T("shifr", S.common.shifr); f.T("vrach", S.common.fio);
+    for (const k of ["sero","pcr","bak","vak"]){ if(!Z[k].on) continue; f.C(k); if(Z[k].sch) f.C(`${k}_sch_${Z[k].sch}`); }
+    if (Z.sero.on) f.T("sero_syv", Z.sero.qty); if (Z.pcr.on) f.T("pcr_fta", Z.pcr.qty);
+    if (Z.bak.on){ f.T("bak_prob", Z.bak.qty); if(Z.bak.abch) f.C("bak_abch"); if(Z.bak.fag) f.C("bak_fag"); }
+    if (Z.vak.on){ if(Z.vak.steril) f.C("vak_steril"); if(Z.vak.aktiv) f.C("vak_aktiv"); if(Z.vak.kontam) f.C("vak_kontam"); }
+    Z.rtga.forEach(k=>f.C("rtga_"+k)); Z.ifa.forEach(k=>f.C("ifa_"+k)); Z.pcrd.forEach(k=>f.C("pcr_"+k)); Z.cel.forEach(k=>f.C("cel_"+k));
+    f.T("komment", Z.komment); return f.done(); },
+  async sero(){ const F=S.sero, f=await openTpl("tpl_sero.pdf");
+    f.T("nomer",F.nomer); f.T("data_sopr",ruDate(F.data)); f.T("hozyaystvo",S.common.hoz); f.T("shifr",S.common.shifr);
+    F.kits.forEach(k=>f.C("kit_"+k));
+    F.korp.filter(k=>k.korp||k.prob||k.dis.length||k.voz).slice(0,LIM.sero).forEach((k,i)=>{ const r=i+1;
+      f.T(`r${r}_korp`,k.korp); f.T(`r${r}_voz`,k.voz); f.T(`r${r}_dat`,ruDate(k.dat)); f.T(`r${r}_prob`,k.prob); f.D(`r${r}_vid`,k.vid); k.dis.forEach(d=>f.C(`r${r}_${d}`)); });
+    f.T("itogo_prob", seroTotal()||""); fillVak(f,F);
+    f.T("kontakt",S.common.kontakt); f.T("primech",F.primech); f.T("fio",S.common.fio); return f.done(); },
+  async pcr(){ const F=S.pcr, f=await openTpl("tpl_pcr.pdf"); const L=pcrLayout();
+    f.T("nomer",F.nomer,9); f.T("data_sopr",ruDate(F.data),9); f.T("data_otbora",ruDate(F.otbor),9); f.T("hozyaystvo",S.common.hoz,9); f.T("shifr",S.common.shifr,9);
+    f.T("kart", L.N?Math.ceil(L.N/4):"", 9); f.T("krug_max", L.N||"", 9); F.birds.forEach(b=>f.C(b));
+    let num=0; const pn = new Map();
+    F.items.forEach((it,i)=>{ if(it.type==="p"){ num++; pn.set(i,num); } });
+    L.rows.slice(0,LIM.krug).forEach(row=>{ const r=row.n, it=F.items[row.i];
+      if (it.type==="empty"){ f.D(`r${r}_organ`,"—",8); return; }
+      const c = it.circ[row.j];
+      f.T(`r${r}_proba`, pn.get(row.i), 8); f.T(`r${r}_korp`, it.korp, 8); f.T(`r${r}_voz`, it.voz, 8); f.D(`r${r}_organ`, c.organ, 8); f.T(`r${r}_ptits`, c.ptits, 8);
+      it.dis.forEach(d=>f.C(`r${r}_${d}`)); if (it.seq) f.C(`r${r}_seq`); });
+    fillVak(f,F); f.T("kontakt",S.common.kontakt,9); f.T("primech",F.primech,9); f.T("fio",S.common.fio,9); return f.done(); },
+  async bak(){ const F=S.bak, f=await openTpl("tpl_bak.pdf");
+    f.T("nomer",F.nomer); f.T("data_sopr",ruDate(F.data)); f.T("data_otbora",ruDate(F.otbor)); f.T("hozyaystvo",S.common.hoz); f.T("shifr",S.common.shifr);
+    F.cel.forEach(k=>f.C("cel_"+k)); F.pt.forEach(k=>f.C("pt_"+k)); F.mat.forEach(k=>f.C("mat_"+k)); F.bact.forEach(k=>f.C("b_"+k));
+    F.prob.filter(p=>p.mat||p.korp||p.kol).slice(0,LIM.bak).forEach((p,i)=>{ const r=i+1; f.D(`p${r}_mat`,p.mat); f.T(`p${r}_korp`,p.korp); f.T(`p${r}_voz`,p.voz); f.T(`p${r}_kol`,p.kol); f.T(`p${r}_prim`,p.prim); });
+    if (F.abxPanel) f.C("abx_panel"); F.abx.forEach(k=>f.C("abx_"+k)); f.T("abx_drugie",F.abxOther);
+    f.T("kontakt",S.common.kontakt); f.T("primech",F.primech); f.T("fio",S.common.fio); return f.done(); }
+};
+const TITLE = { zay:"Заявка ВИЭВ", sero:"Сопровод серология", pcr:"Сопровод ПЦР", bak:"Сопровод бактериология" };
+function problems(){
+  const p=[], t=S.tab;
+  if (!S.common.hoz.trim()) p.push("не указано хозяйство");
+  if (t==="zay"){ if(!["sero","pcr","bak","vak"].some(k=>S.zay[k].on)) p.push("не выбрано, что везём"); if(!S.zay.dat) p.push("не указана дата поступления материала"); }
+  if (t==="sero"){ const u=S.sero.korp.filter(k=>k.korp||k.prob||k.dis.length); if(!u.length) p.push("нет ни одного корпуса");
+    u.forEach((k,i)=>{ if(!k.dis.length) p.push(`корпус ${k.korp||i+1}: не отмечены заболевания`); if(!k.prob) p.push(`корпус ${k.korp||i+1}: не указано число проб`); }); }
+  if (t==="pcr"){ let n=0; S.pcr.items.forEach(it=>{ if(it.type!=="p") return; n++;
+      if(!it.dis.length) p.push(`проба ${n}: не отмечены возбудители`);
+      if(it.circ.some(c=>!c.organ)) p.push(`проба ${n}: не у всех кругов указан орган`);
+      const b=it.circ.reduce((a,c)=>a+(parseInt(c.ptits,10)||0),0); if(b>5) p.push(`проба ${n}: ${b} птиц, допускается не больше 5`); });
+    if (pcrLayout().N > LIM.krug) p.push("больше 24 кругов — не поместится на бланк"); }
+  if (t==="bak"){ if(!S.bak.prob.some(x=>x.mat)) p.push("нет ни одной пробы с материалом"); if(!S.bak.cel.length) p.push("не выбрана цель"); }
+  if (t!=="zay" && !S[t].nomer) p.push("не указан № сопровода");
+  return p;
 }
 function fileName(){
   const clean = s => String(s||"").replace(/[^0-9A-Za-zА-Яа-яЁё .\-_]/g," ").replace(/\s+/g," ").trim();
-  const parts = ["Сопровод серология", clean(S.nomer), clean(S.hoz), ruDate(S.data)].filter(Boolean);
-  return parts.join(" - ").slice(0,120) + ".pdf";
+  const t=S.tab, d = t==="zay" ? S.zay.dat : S[t].data;
+  return [TITLE[t], t==="zay"?"":clean(S[t].nomer), clean(S.common.hoz), ruDate(d)].filter(Boolean).join(" - ").slice(0,120)+".pdf";
 }
-function sheet(html){ $("#sheetBox").innerHTML = html; $("#sheet").classList.add("on"); }
+function sheet(html){ $("#sheetBox").innerHTML=html; $("#sheet").classList.add("on"); }
 function closeSheet(){ $("#sheet").classList.remove("on"); }
 $("#sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") closeSheet(); });
 
-$("#btnMake").addEventListener("click", async ()=>{
-  const p = problems();
+$("#btnMake").addEventListener("click", ()=>{
   const go = async ()=>{
-    const btn = $("#btnMake"); btn.disabled = true; btn.textContent = "Собираю PDF…";
+    const btn=$("#btnMake"); btn.disabled=true; btn.textContent="Собираю PDF…";
     try{
-      const bytes = await buildPdf();
-      const name = fileName();
-      lastPdf = new File([bytes], name, { type:"application/pdf" });
-      if (S.hoz && S.shifr){ const m = store.get(KEY_HOZ,{}); m[S.hoz] = S.shifr; store.set(KEY_HOZ, m); }
-      const url = URL.createObjectURL(lastPdf);
-      const canShare = !!(navigator.canShare && navigator.canShare({ files:[lastPdf] }));
+      const bytes = await BUILD[S.tab]();
+      const name = fileName(); const file = new File([bytes], name, {type:"application/pdf"});
+      if (S.common.hoz && S.common.shifr){ const m=store.get(KEY_HOZ,{}); m[S.common.hoz]=S.common.shifr; store.set(KEY_HOZ,m); }
+      const url = URL.createObjectURL(file);
+      const canShare = !!(navigator.canShare && navigator.canShare({files:[file]}));
       sheet(`<h3>PDF готов</h3><div class="fn">${esc(name)}</div>
-        ${canShare ? `<button class="p" id="shBtn">Отправить (Telegram и др.)</button>` : ""}
+        ${canShare?`<button class="p" id="shBtn">Отправить (Telegram и др.)</button>`:""}
         <a class="${canShare?"s2":"p"}" href="${url}" download="${esc(name)}">Скачать PDF</a>
         <a class="s2" href="${url}" target="_blank" rel="noopener">Открыть и проверить</a>
         <button class="g" id="clBtn">Вернуться к бланку</button>`);
       $("#clBtn").onclick = closeSheet;
-      const sb = $("#shBtn");
-      if (sb) sb.onclick = async ()=>{
-        try{ await navigator.share({ files:[lastPdf], title: name }); closeSheet(); }
-        catch(e){ if (e.name !== "AbortError") toast("Не удалось открыть меню «Поделиться». Скачайте PDF."); }
-      };
-    }catch(e){ console.error(e); toast("Ошибка при сборке PDF: " + e.message); }
-    finally{ btn.disabled = false; btn.textContent = "Сформировать PDF"; }
+      const sb=$("#shBtn"); if (sb) sb.onclick = async ()=>{ try{ await navigator.share({files:[file], title:name}); closeSheet(); }catch(e){ if(e.name!=="AbortError") toast("Не удалось открыть «Поделиться». Скачайте PDF."); } };
+    }catch(e){ console.error(e); toast("Ошибка при сборке PDF: "+e.message); }
+    finally{ btn.disabled=false; btn.textContent="Сформировать PDF"; }
   };
-  if (p.length){
-    sheet(`<h3>Проверьте бланк</h3>${p.map(x=>`<div class="warn">• ${esc(x)}</div>`).join("")}
-      <button class="p" id="goAny">Всё равно сформировать</button><button class="g" id="back">Исправить</button>`);
-    $("#back").onclick = closeSheet; $("#goAny").onclick = ()=>{ closeSheet(); go(); };
-  } else go();
+  const p = problems();
+  if (p.length){ sheet(`<h3>Проверьте бланк</h3>${p.map(x=>`<div class="warn">• ${esc(x)}</div>`).join("")}<button class="p" id="goAny">Всё равно сформировать</button><button class="g" id="back">Исправить</button>`);
+    $("#back").onclick=closeSheet; $("#goAny").onclick=()=>{ closeSheet(); go(); }; }
+  else go();
 });
-
 $("#btnNew").addEventListener("click", ()=>{
-  sheet(`<h3>Начать новый бланк?</h3><p class="help">Текущие данные будут очищены. ФИО и контакт сохранятся.</p>
-    <button class="p" id="yes">Да, новый бланк</button><button class="g" id="no">Отмена</button>`);
-  $("#no").onclick = closeSheet;
-  $("#yes").onclick = ()=>{ S = blank(); save(); render(); scrollTo(0,0); closeSheet(); };
+  const name = TABS.find(t=>t[0]===S.tab)[1];
+  sheet(`<h3>Очистить «${name}»?</h3><p class="help">Очистится только этот бланк. Хозяйство, шифр, ФИО и контакт сохранятся.</p>
+    <button class="p" id="yes">Очистить бланк</button>
+    <button class="s2" id="yesAll">Новый визит: очистить все бланки и хозяйство</button>
+    <button class="g" id="no">Отмена</button>`);
+  $("#no").onclick=closeSheet;
+  $("#yes").onclick=()=>{ S[S.tab]=blanks[S.tab](); save(); render(); scrollTo(0,0); closeSheet(); };
+  $("#yesAll").onclick=()=>{ for(const k of ["zay","sero","pcr","bak"]) S[k]=blanks[k](); S.common.hoz=""; S.common.shifr=""; save(); render(); scrollTo(0,0); closeSheet(); };
 });
 $("#btnHelp").addEventListener("click", ()=>{
   sheet(`<h3>Как пользоваться</h3><div class="help">
-    <p><b>Установка.</b> iPhone: Safari → «Поделиться» → «На экран “Домой”». Android: Chrome → меню ⋮ → «Добавить на главный экран». После установки бланк работает без интернета.</p>
-    <p><b>Заполнение.</b> Отмечайте заболевания у каждого корпуса. «+ Добавить корпус» копирует отметки предыдущего — останется поменять номер, возраст и число проб. Черновик сохраняется сам.</p>
-    <p><b>Отправка.</b> «Сформировать PDF» → «Отправить» → Telegram → чат лаборатории. PDF откроется в любой программе.</p>
+    <p><b>Установка.</b> iPhone: Safari → «Поделиться» → «На экран “Домой”». Android: Chrome → ⋮ → «Добавить на главный экран». После установки работает без интернета.</p>
+    <p><b>Порядок.</b> До визита — «Заявка». После визита — сопровод на каждый вид проб. Хозяйство, шифр, ФИО и контакт вводятся один раз и подставляются во все бланки.</p>
+    <p><b>Быстрее.</b> «+ Добавить корпус / пробу» копирует отметки предыдущей. В ПЦР номера кругов и карт считаются сами — подписывайте карты так, как показано в приложении.</p>
+    <p><b>Отправка.</b> «Сформировать PDF» → «Отправить» → Telegram → чат лаборатории. PDF открывается в любой программе.</p>
     <p><b>Данные</b> никуда не отправляются, хранятся только в этом телефоне.</p></div>
     <button class="g" id="ok">Понятно</button>`);
-  $("#ok").onclick = closeSheet;
+  $("#ok").onclick=closeSheet;
 });
 
 render();
-if ("serviceWorker" in navigator) { window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
+if ("serviceWorker" in navigator) window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
