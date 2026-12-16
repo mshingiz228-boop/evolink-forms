@@ -1,0 +1,15 @@
+{
+  "name": "Сопроводы ВИЭВ · Эволинк",
+  "short_name": "Сопроводы",
+  "description": "Заполнение сопроводов в лабораторию ВИЭВ и отправка PDF",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F6F7",
+  "theme_color": "#0E6A7E",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

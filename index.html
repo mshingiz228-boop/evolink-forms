@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E6A7E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Сопроводы ВИЭВ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>Сопроводы ВИЭВ · Эволинк</title>
+<style>
+:root{
+  --acc:#0E6A7E; --acc2:#21B9DA; --bg:#F2F6F7; --card:#fff; --line:#D5E0E4; --txt:#1B2629; --mut:#5A6A70;
+  --on:#0E6A7E; --onbg:#E3F3F7; --warn:#B4442D; --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+header svg{width:30px;height:30px;flex:none}
+header .t{font-weight:700;color:var(--acc);letter-spacing:.06em}
+header .s{font-size:13px;color:var(--mut)}
+header .sp{flex:1}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px}
+.tab{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:14px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab[disabled]{opacity:.5}
+main{padding:8px 12px 130px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card h2{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.card h3{margin:0;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);min-height:46px}
+input:focus{outline:2px solid var(--acc2);border-color:var(--acc2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-width:52px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--txt);text-align:center}
+.chip.on{background:var(--onbg);border-color:var(--on);color:var(--on);font-weight:600}
+.grp{font-size:12px;color:var(--mut);margin-top:10px;font-weight:600;letter-spacing:.05em}
+.korp{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.korp .hd{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.korp .hd .n{width:28px;height:28px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.korp .hd .sp{flex:1}
+.ib{border:none;background:none;color:var(--mut);font:inherit;font-size:14px;padding:8px 6px}
+.ib.del{color:var(--warn)}
+.btn{display:block;width:100%;font:inherit;font-weight:600;padding:14px;border-radius:12px;border:1px dashed var(--acc);background:#fff;color:var(--acc);margin-top:10px}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;background:var(--onbg);border-radius:10px;font-weight:600;color:var(--acc)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);
+  padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:10px}
+.bar button{flex:1;font:inherit;font-weight:700;padding:15px 10px;border-radius:12px;border:none;background:var(--acc);color:#fff}
+.bar button.sec{background:var(--onbg);color:var(--acc);flex:.55}
+.bar button[disabled]{opacity:.6}
+.sheet{position:fixed;inset:0;background:rgba(10,30,35,.45);z-index:9;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .box{background:#fff;width:100%;max-width:720px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.sheet h3{margin:0 0 6px}
+.sheet .fn{font-size:13px;color:var(--mut);word-break:break-all;margin-bottom:12px}
+.sheet button,.sheet a{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:15px;border-radius:12px;border:none;margin-top:10px}
+.p{background:var(--acc);color:#fff}.s2{background:var(--onbg);color:var(--acc)}.g{background:#fff;color:var(--mut);border:1px solid var(--line)!important}
+.warn{color:var(--warn);font-size:14px;margin:4px 0 8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 86px);background:#1B2629;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:10;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:.95}
+.help{font-size:14px;color:var(--mut)} .help b{color:var(--txt)}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BDDEC"/><stop offset=".55" stop-color="#3EC2DD"/><stop offset="1" stop-color="#0C9FC4"/></linearGradient></defs><g fill="url(#g)"><polygon points="32.00,4.23 41.33,9.62 41.33,20.38 32.00,25.77 22.67,20.38 22.67,9.61"/><polygon points="51.63,4.23 60.96,9.62 60.96,20.38 51.63,25.77 42.30,20.38 42.30,9.61"/><polygon points="22.19,21.23 31.52,26.62 31.52,37.38 22.19,42.77 12.86,37.38 12.86,26.61"/><polygon points="41.81,21.23 51.14,26.62 51.14,37.38 41.81,42.77 32.48,37.38 32.48,26.61"/><polygon points="12.37,38.23 21.70,43.62 21.70,54.38 12.37,59.77 3.04,54.38 3.04,43.61"/><polygon points="32.00,38.23 41.33,43.62 41.33,54.38 32.00,59.77 22.67,54.38 22.67,43.61"/></g></svg>
+  <div><div class="t">EVOLINK</div><div class="s">Сопроводы в ВИЭВ</div></div>
+  <div class="sp"></div>
+  <button class="ib" id="btnHelp">Помощь</button>
+</header>
+
+<div class="tabs">
+  <button class="tab on">Серология</button>
+  <button class="tab" disabled>ПЦР · скоро</button>
+  <button class="tab" disabled>Бактериология · скоро</button>
+  <button class="tab" disabled>Заявка · скоро</button>
+</div>
+
+<main id="app"></main>
+
+<div class="bar">
+  <button class="sec" id="btnNew">Новый</button>
+  <button id="btnMake">Сформировать PDF</button>
+</div>
+
+<div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/fontkit.umd.min.js"></script>
+<script>
+"use strict";
+// ---------- справочники ----------
+const RTGA = [["h5","H5"],["h9","H9"],["g2","НБ G2"],["g7","НБ G7"],["eds","ССЯ"]];
+const IFA = [["ibv","IBV"],["ibd","IBD"],["nd","ND"],["reo","REO"],["cav","CAV"],["ae","AE"],
+             ["ampv","aMPV"],["ort","ORT"],["mg","MG"],["ms","MS"],["ilt","ILT"],["ai","AI"]];
+const KITS = [["idvet","ID vet"],["biochek","BioChek"],["idexx","IDEXX"],["any","на выбор лаб."]];
+const BIRDS = ["бройлер","несушка","род. стадо мясное","род. стадо яичное","ремонтный молодняк","индейка","утка","гусь","перепел"];
+const METHODS = [["sprey","спрей"],["voda","вода"],["inek","инъекция"],["glaz","глаз/нос"]];
+const MAX_K = 20, MAX_V = 5;
+const KEY = "evl_sero_draft_v1", KEY_ME = "evl_me_v1", KEY_HOZ = "evl_hoz_v1";
+
+// ---------- хранение ----------
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const today = () => new Date().toISOString().slice(0,10);
+function blank(){
+  const me = store.get(KEY_ME, {});
+  return { nomer:"", data:today(), hoz:"", shifr:"", kits:[],
+           korp:[{korp:"", vid:"", voz:"", dat:today(), prob:"", dis:[]}],
+           vakPril:false, vakNet:false, vak:[],
+           kontakt: me.kontakt || "", primech:"", fio: me.fio || "" };
+}
+let S = store.get(KEY, null) || blank();
+let lastPdf = null;
+const save = () => { store.set(KEY, S); store.set(KEY_ME, {fio:S.fio, kontakt:S.kontakt}); };
+
+// ---------- утилиты ----------
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ruDate = iso => { if(!iso) return ""; const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; };
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),1800); }
+const total = () => S.korp.reduce((a,k)=>a+(parseInt(k.prob,10)||0),0);
+function chip(on, label, act){ return `<button type="button" class="chip${on?" on":""}" data-act="${act}">${esc(label)}</button>`; }
+
+// ---------- отрисовка ----------
+function render(){
+  const hozList = store.get(KEY_HOZ, {});
+  const birdOpts = BIRDS.map(b=>`<option value="${esc(b)}">`).join("");
+  const hozOpts = Object.keys(hozList).map(h=>`<option value="${esc(h)}">`).join("");
+  let h = `
+  <section class="card">
+    <h2>Сопровод · серология (РТГА / ИФА)</h2>
+    <div class="row">
+      <div><label>№ сопровода</label><input data-f="nomer" inputmode="decimal" placeholder="напр. 378.1" value="${esc(S.nomer)}"></div>
+      <div><label>Дата</label><input type="date" data-f="data" value="${esc(S.data)}"></div>
+    </div>
+    <label>Хозяйство</label><input data-f="hoz" list="hozl" autocomplete="off" value="${esc(S.hoz)}">
+    <datalist id="hozl">${hozOpts}</datalist>
+    <label>Шифр (как в протоколах ВИЭВ)</label><input data-f="shifr" value="${esc(S.shifr)}">
+    <label>Набор ИФА</label>
+    <div class="chips">${KITS.map(([k,l])=>chip(S.kits.includes(k), l, "kit:"+k)).join("")}</div>
+  </section>
+  <section class="card">
+    <h2>Корпуса и заболевания</h2>
+    <datalist id="birdl">${birdOpts}</datalist>`;
+  S.korp.forEach((k,i)=>{
+    h += `<div class="korp">
+      <div class="hd"><div class="n">${i+1}</div><h3>${k.korp?("Корпус "+esc(k.korp)):"Корпус"}</h3><div class="sp"></div>
+        ${S.korp.length>1?`<button class="ib del" data-act="kdel:${i}">Удалить</button>`:""}</div>
+      <div class="row">
+        <div><label>Корпус</label><input data-k="${i}:korp" value="${esc(k.korp)}"></div>
+        <div><label>Вид птицы</label><input data-k="${i}:vid" list="birdl" autocomplete="off" value="${esc(k.vid)}"></div>
+      </div>
+      <div class="row3">
+        <div><label>Возраст, дн</label><input data-k="${i}:voz" inputmode="numeric" value="${esc(k.voz)}"></div>
+        <div><label>Дата отбора</label><input type="date" data-k="${i}:dat" value="${esc(k.dat)}"></div>
+        <div><label>Проб, шт</label><input data-k="${i}:prob" inputmode="numeric" value="${esc(k.prob)}"></div>
+      </div>
+      <div class="grp">РТГА</div><div class="chips">${RTGA.map(([d,l])=>chip(k.dis.includes(d), l, `dis:${i}:${d}`)).join("")}</div>
+      <div class="grp">ИФА</div><div class="chips">${IFA.map(([d,l])=>chip(k.dis.includes("ifa_"+d), l, `dis:${i}:ifa_${d}`)).join("")}</div>
+    </div>`;
+  });
+  h += S.korp.length < MAX_K ? `<button class="btn" data-act="kadd">+ Добавить корпус</button>
+       <p class="hint">Новый корпус копирует вид птицы, дату и отмеченные заболевания предыдущего.</p>` : `<p class="hint">Максимум ${MAX_K} корпусов на бланке.</p>`;
+  h += `<div class="total"><span>Итого проб</span><span id="tot">${total()}</span></div></section>
+  <section class="card">
+    <h2>Схема вакцинации</h2>
+    <div class="chips">${chip(S.vakPril,"схема приложена отдельно","vpril")}${chip(S.vakNet,"нет данных","vnet")}</div>`;
+  S.vak.forEach((v,i)=>{
+    h += `<div class="korp">
+      <div class="hd"><div class="n">${i+1}</div><h3>Вакцинация</h3><div class="sp"></div><button class="ib del" data-act="vdel:${i}">Удалить</button></div>
+      <label>Вакцина</label><input data-v="${i}:vak" value="${esc(v.vak)}">
+      <label>Производитель</label><input data-v="${i}:proizv" value="${esc(v.proizv)}">
+      <div class="row">
+        <div><label>Возраст, дн</label><input data-v="${i}:vozr" inputmode="numeric" value="${esc(v.vozr)}"></div>
+        <div><label>Дата вакцинации</label><input type="date" data-v="${i}:data" value="${esc(v.data)}"></div>
+      </div>
+      <div class="chips">${METHODS.map(([m,l])=>chip(v.met.includes(m), l, `vm:${i}:${m}`)).join("")}</div>
+    </div>`;
+  });
+  h += S.vak.length < MAX_V ? `<button class="btn" data-act="vadd">+ Добавить вакцинацию</button>` : "";
+  h += `</section>
+  <section class="card">
+    <h2>Контакты и подпись</h2>
+    <label>Контактное лицо, телефон</label><input data-f="kontakt" value="${esc(S.kontakt)}">
+    <label>Примечания</label><input data-f="primech" value="${esc(S.primech)}">
+    <label>ФИО ветврача «Эволинк»</label><input data-f="fio" value="${esc(S.fio)}">
+    <p class="hint">ФИО и контакт запоминаются для следующих бланков. Всё хранится только в этом телефоне.</p>
+  </section>`;
+  $("#app").innerHTML = h;
+}
+
+// ---------- ввод ----------
+document.addEventListener("input", e=>{
+  const t = e.target; lastPdf = null;
+  if (t.dataset.f){ S[t.dataset.f] = t.value;
+    if (t.dataset.f==="hoz"){ const m = store.get(KEY_HOZ,{}); if (m[t.value] && !S.shifr){ S.shifr = m[t.value]; const s=$('[data-f="shifr"]'); if(s) s.value=S.shifr; } } }
+  else if (t.dataset.k){ const [i,f] = t.dataset.k.split(":"); S.korp[i][f] = t.value;
+    if (f==="prob") $("#tot").textContent = total(); }
+  else if (t.dataset.v){ const [i,f] = t.dataset.v.split(":"); S.vak[i][f] = t.value; }
+  save();
+});
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const [a, x, y] = b.dataset.act.split(":"); lastPdf = null;
+  const tog = (arr, v) => { const j = arr.indexOf(v); j<0 ? arr.push(v) : arr.splice(j,1); };
+  if (a==="kit") tog(S.kits, x);
+  else if (a==="dis") tog(S.korp[x].dis, y);
+  else if (a==="kadd"){ const p = S.korp[S.korp.length-1] || {}; S.korp.push({korp:"", vid:p.vid||"", voz:"", dat:p.dat||today(), prob:"", dis:[...(p.dis||[])]}); }
+  else if (a==="kdel"){ S.korp.splice(+x,1); }
+  else if (a==="vadd"){ S.vak.push({vozr:"", vak:"", proizv:"", data:"", met:[]}); S.vakNet=false; }
+  else if (a==="vdel"){ S.vak.splice(+x,1); }
+  else if (a==="vm") tog(S.vak[x].met, y);
+  else if (a==="vpril") S.vakPril = !S.vakPril;
+  else if (a==="vnet"){ S.vakNet = !S.vakNet; }
+  save();
+  if (b.classList.contains("chip")) b.classList.toggle("on"); else { const sy = scrollY; render(); scrollTo(0, sy); if(a==="kadd"||a==="vadd") setTimeout(()=>{ const l=[...document.querySelectorAll(a==="kadd"?"[data-k$=':korp']":"[data-v$=':vak']")].pop(); l&&l.focus(); }, 50); }
+});
+
+// ---------- PDF ----------
+let TPL = null, FONT = null;
+async function loadAssets(){
+  if (!TPL) TPL = await (await fetch("assets/tpl_sero.pdf")).arrayBuffer();
+  if (!FONT) FONT = await (await fetch("assets/carlito.ttf")).arrayBuffer();
+}
+function problems(){
+  const p = [];
+  if (!S.hoz.trim()) p.push("не указано хозяйство");
+  const used = S.korp.filter(k => k.korp || k.prob || k.dis.length);
+  if (!used.length) p.push("нет ни одного корпуса");
+  used.forEach((k,i)=>{ if(!k.dis.length) p.push(`корпус ${k.korp||i+1}: не отмечены заболевания`);
+                        if(!k.prob) p.push(`корпус ${k.korp||i+1}: не указано число проб`); });
+  return p;
+}
+async function buildPdf(){
+  await loadAssets();
+  const { PDFDocument } = PDFLib;
+  const pdf = await PDFDocument.load(TPL);
+  pdf.registerFontkit(fontkit);
+  const font = await pdf.embedFont(FONT, { subset:false });
+  const form = pdf.getForm();
+  const T = (n,v) => { try{ form.getTextField(n).setText(String(v ?? "")); }catch(e){ console.warn(n,e); } };
+  const C = n => { try{ form.getCheckBox(n).check(); }catch(e){ console.warn(n,e); } };
+  T("nomer", S.nomer); T("data_sopr", ruDate(S.data)); T("hozyaystvo", S.hoz); T("shifr", S.shifr);
+  S.kits.forEach(k => C("kit_"+k));
+  const used = S.korp.filter(k => k.korp || k.prob || k.dis.length || k.voz);
+  used.slice(0, MAX_K).forEach((k,i)=>{
+    const r = i+1;
+    T(`r${r}_korp`, k.korp); T(`r${r}_voz`, k.voz); T(`r${r}_dat`, ruDate(k.dat)); T(`r${r}_prob`, k.prob);
+    if (k.vid){ try{ form.getDropdown(`r${r}_vid`).select(k.vid, false); }catch(e){ console.warn(e); } }
+    k.dis.forEach(d => C(`r${r}_${d}`));
+  });
+  T("itogo_prob", total() || "");
+  if (S.vakPril) C("vak_prilozh");
+  if (S.vakNet) C("vak_net");
+  S.vak.slice(0, MAX_V).forEach((v,i)=>{
+    const r = i+1;
+    T(`v${r}_vozr`, v.vozr); T(`v${r}_vak`, v.vak); T(`v${r}_proizv`, v.proizv); T(`v${r}_data`, ruDate(v.data));
+    v.met.forEach(m => C(`v${r}_${m}`));
+  });
+  T("kontakt", S.kontakt); T("primech", S.primech); T("fio", S.fio);
+  form.updateFieldAppearances(font);
+  form.flatten();
+  return await pdf.save();
+}
+function fileName(){
+  const clean = s => String(s||"").replace(/[^0-9A-Za-zА-Яа-яЁё .\-_]/g," ").replace(/\s+/g," ").trim();
+  const parts = ["Сопровод серология", clean(S.nomer), clean(S.hoz), ruDate(S.data)].filter(Boolean);
+  return parts.join(" - ").slice(0,120) + ".pdf";
+}
+function sheet(html){ $("#sheetBox").innerHTML = html; $("#sheet").classList.add("on"); }
+function closeSheet(){ $("#sheet").classList.remove("on"); }
+$("#sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") closeSheet(); });
+
+$("#btnMake").addEventListener("click", async ()=>{
+  const p = problems();
+  const go = async ()=>{
+    const btn = $("#btnMake"); btn.disabled = true; btn.textContent = "Собираю PDF…";
+    try{
+      const bytes = await buildPdf();
+      const name = fileName();
+      lastPdf = new File([bytes], name, { type:"application/pdf" });
+      if (S.hoz && S.shifr){ const m = store.get(KEY_HOZ,{}); m[S.hoz] = S.shifr; store.set(KEY_HOZ, m); }
+      const url = URL.createObjectURL(lastPdf);
+      const canShare = !!(navigator.canShare && navigator.canShare({ files:[lastPdf] }));
+      sheet(`<h3>PDF готов</h3><div class="fn">${esc(name)}</div>
+        ${canShare ? `<button class="p" id="shBtn">Отправить (Telegram и др.)</button>` : ""}
+        <a class="${canShare?"s2":"p"}" href="${url}" download="${esc(name)}">Скачать PDF</a>
+        <a class="s2" href="${url}" target="_blank" rel="noopener">Открыть и проверить</a>
+        <button class="g" id="clBtn">Вернуться к бланку</button>`);
+      $("#clBtn").onclick = closeSheet;
+      const sb = $("#shBtn");
+      if (sb) sb.onclick = async ()=>{
+        try{ await navigator.share({ files:[lastPdf], title: name }); closeSheet(); }
+        catch(e){ if (e.name !== "AbortError") toast("Не удалось открыть меню «Поделиться». Скачайте PDF."); }
+      };
+    }catch(e){ console.error(e); toast("Ошибка при сборке PDF: " + e.message); }
+    finally{ btn.disabled = false; btn.textContent = "Сформировать PDF"; }
+  };
+  if (p.length){
+    sheet(`<h3>Проверьте бланк</h3>${p.map(x=>`<div class="warn">• ${esc(x)}</div>`).join("")}
+      <button class="p" id="goAny">Всё равно сформировать</button><button class="g" id="back">Исправить</button>`);
+    $("#back").onclick = closeSheet; $("#goAny").onclick = ()=>{ closeSheet(); go(); };
+  } else go();
+});
+
+$("#btnNew").addEventListener("click", ()=>{
+  sheet(`<h3>Начать новый бланк?</h3><p class="help">Текущие данные будут очищены. ФИО и контакт сохранятся.</p>
+    <button class="p" id="yes">Да, новый бланк</button><button class="g" id="no">Отмена</button>`);
+  $("#no").onclick = closeSheet;
+  $("#yes").onclick = ()=>{ S = blank(); save(); render(); scrollTo(0,0); closeSheet(); };
+});
+$("#btnHelp").addEventListener("click", ()=>{
+  sheet(`<h3>Как пользоваться</h3><div class="help">
+    <p><b>Установка.</b> iPhone: Safari → «Поделиться» → «На экран “Домой”». Android: Chrome → меню ⋮ → «Добавить на главный экран». После установки бланк работает без интернета.</p>
+    <p><b>Заполнение.</b> Отмечайте заболевания у каждого корпуса. «+ Добавить корпус» копирует отметки предыдущего — останется поменять номер, возраст и число проб. Черновик сохраняется сам.</p>
+    <p><b>Отправка.</b> «Сформировать PDF» → «Отправить» → Telegram → чат лаборатории. PDF откроется в любой программе.</p>
+    <p><b>Данные</b> никуда не отправляются, хранятся только в этом телефоне.</p></div>
+    <button class="g" id="ok">Понятно</button>`);
+  $("#ok").onclick = closeSheet;
+});
+
+render();
+if ("serviceWorker" in navigator) { window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
+</script>
+</body>
+</html>
