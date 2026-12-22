@@ -4,7 +4,7 @@
 Форма заполняется в браузере, PDF собирается прямо на телефоне по шаблону и отправляется через «Поделиться» (Telegram и др.).
 Данные никуда не отправляются — черновик хранится только в телефоне.
 
-Вкладки: Заявка (A5, до визита), Серология (РТГА/ИФА), ПЦР (FTA, v6 — сквозная нумерация кругов), Бактериология. Хозяйство, шифр, ФИО и контакт общие для всех вкладок.
+Вкладки: Заявка (A5, до визита), Серология (РТГА/ИФА), ПЦР (FTA, v7 — сквозная нумерация кругов, вид птицы по пробам, сиквенс NDV/IBV/IBD), Бактериология. Хозяйство, шифр, ФИО и контакт общие для всех вкладок.
 
 ## Размещение на GitHub Pages
 1. github.com → New repository → имя `evolink-forms` → Public → Create repository.
@@ -18,8 +18,8 @@
 После установки работает без интернета.
 
 ## Обновление
-Заменить файлы в репозитории и увеличить `VERSION` в `sw.js` (например `sopr-v2`) — телефоны подтянут новую версию при следующем запуске с интернетом.
+Заменить файлы в репозитории и увеличить `VERSION` в `sw.js` (например `sopr-v3`) — телефоны подтянут новую версию при следующем запуске с интернетом.
 
 ## Шаблоны
-`assets/tpl_zay.pdf`, `tpl_sero.pdf`, `tpl_pcr.pdf` (v6), `tpl_bak.pdf` — заполняемые PDF-шаблоны (поля AcroForm). Серология: Имена полей: nomer, data_sopr, hozyaystvo, shifr, kit_*, r1..r20_{korp,vid,voz,dat,prob,h5,h9,g2,g7,eds,ifa_*}, itogo_prob, vak_prilozh, vak_net, v1..v5_{vozr,vak,proizv,sprey,voda,inek,glaz,data}, kontakt, primech, fio.
+`assets/tpl_zay.pdf`, `tpl_sero.pdf`, `tpl_pcr.pdf` (v7), `tpl_bak.pdf` — заполняемые PDF-шаблоны (поля AcroForm). Серология: Имена полей: nomer, data_sopr, hozyaystvo, shifr, kit_*, r1..r20_{korp,vid,voz,dat,prob,h5,h9,g2,g7,eds,ifa_*}, itogo_prob, vak_prilozh, vak_net, v1..v5_{vozr,vak,proizv,sprey,voda,inek,glaz,data}, kontakt, primech, fio.
 Шрифт `assets/carlito.ttf` (Carlito, SIL OFL) — подмножество латиница+кириллица.
