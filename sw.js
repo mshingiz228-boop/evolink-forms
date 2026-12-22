@@ -1,5 +1,5 @@
 // Офлайн-кэш. При изменении файлов увеличивайте VERSION — телефоны подтянут обновление.
-const VERSION = "sopr-v4";
+const VERSION = "sopr-v5";
 const FILES = ["./", "index.html", "manifest.webmanifest", "lib/pdf-lib.min.js", "lib/fontkit.umd.min.js",
   "assets/tpl_zay.pdf", "assets/tpl_sero.pdf", "assets/tpl_pcr.pdf", "assets/tpl_bak.pdf", "assets/carlito.ttf", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

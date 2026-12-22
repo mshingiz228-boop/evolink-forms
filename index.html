@@ -35,7 +35,8 @@ main{padding:4px 12px 130px;max-width:720px;margin:0 auto}
 label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
 input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);min-height:46px}
 select{width:100%;font:inherit;padding:11px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);min-height:46px}
-input:focus,select:focus{outline:2px solid var(--acc2);border-color:var(--acc2)}
+textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc2);border-color:var(--acc2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .chip{min-width:52px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--txt);text-align:center}
 .chip.on{background:var(--onbg);border-color:var(--on);color:var(--on);font-weight:600}
@@ -300,7 +301,7 @@ function rBak(){
     <div class="grp">МАТЕРИАЛ</div>${tchips("bak.mat", [["smyvy","смывы с органов"],["organy","органы / тушки"],["sbor","сборные пробы"]])}
   </section>
   <section class="card"><h2>Пробы</h2>
-    <p class="hint"><b>КБИ</b> — комплексное: колибактериоз, сальмонеллёз, гафниоз и др. энтеробактерии, псевдомоноз, пастереллёз, стафилококкоз, стрептококкоз, энтерококкоз, клостридиоз. <b>Дополнительное</b> — то, что ищут отдельно; список откроется после нажатия.</p>
+    <p class="hint"><b>КБИ</b> — комплексное: колибактериоз, сальмонеллёз и др. энтеробактерии, псевдомоноз, пастереллёз, стафилококкоз, стрептококкоз, энтерококкоз, клостридиоз. <b>Дополнительное</b> — то, что ищут отдельно; список откроется после нажатия.</p>
     <datalist id="bmatl">${BAKMAT.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`;
   F.prob.forEach((r,i)=>{ const p=`bak.prob.${i}`;
     h += `<div class="item"><div class="hd"><div class="n">${i+1}</div><h3>Проба ${i+1}</h3><div class="sp"></div>
@@ -314,7 +315,7 @@ function rBak(){
   h += `</section><section class="card"><h2>Антибиотики</h2>
     <div class="chips">${bchip("bak.abxPanel","стандартная панель лаборатории")}</div>
     <div class="grp">ИЛИ ВЫБРАТЬ</div>${tchips("bak.abx", ABX.map((a,i)=>[String(i+1).padStart(2,"0"), a]))}
-    ${inp("Другие антибиотики","bak.abxOther")}</section>`;
+    <label>Другие антибиотики</label><textarea data-p="bak.abxOther" rows="4">${esc(S.bak.abxOther)}</textarea></section>`;
   return h + contactCard("bak");
 }
 
