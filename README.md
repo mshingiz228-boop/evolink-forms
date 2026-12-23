@@ -18,7 +18,7 @@
 После установки работает без интернета.
 
 ## Обновление
-Заменить файлы в репозитории и увеличить `VERSION` в `sw.js` (например `sopr-v5`) — телефоны подтянут новую версию при следующем запуске с интернетом.
+Заменить файлы в репозитории и увеличить `VERSION` в `sw.js` (например `sopr-v6`) — телефоны подтянут новую версию при следующем запуске с интернетом.
 
 ## Шаблоны
 `assets/tpl_zay.pdf`, `tpl_sero.pdf`, `tpl_pcr.pdf` (v7), `tpl_bak.pdf` (v6) — заполняемые PDF-шаблоны (поля AcroForm). Серология: Имена полей: nomer, data_sopr, hozyaystvo, shifr, kit_*, r1..r20_{korp,vid,voz,dat,prob,h5,h9,g2,g7,eds,ifa_*}, itogo_prob, vak_prilozh, vak_net, v1..v5_{vozr,vak,proizv,sprey,voda,inek,glaz,data}, kontakt, primech, fio.
